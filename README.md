@@ -25,9 +25,12 @@ Static SPA — deploy `dist/` to Vercel, Netlify, or Cloudflare Pages. All three
 
 ## Structure
 
-- `src/data/work.js` — all portfolio entries (client sites + products). Edit here to add projects.
+- `src/data/work.js` — local project data for the portfolio detail routes.
+- `src/components/SelectedWork.jsx` — homepage projects and links. Media lives in `public/projects/`.
+- `src/components/Services.jsx` — homepage services. Each row opens the contact form with that service filled in.
+- `src/components/home/` — the WebGL hero logo (`logoScene.js`, `logoShaders.js`, `logoShape.js`), project clips, and the sample flyer maker. Browsers without WebGL 2 get the SVG logo from `GlowingLogo.jsx`.
 - `src/pages/` — Home (services and inquiries), WorkDetail, Privacy
 - `src/components/ContactPopup.jsx` — accessible contact dialog. Sends requests to the WordPress plugin's private inbox at `POST /wp-json/dd/v1/contact` using `VITE_CMS_URL`. Requires DD Portfolio CMS 1.1.0 or newer on the CMS host. See `wordpress/README.md` for installation and notifications.
 - `src/components/` — shared components and retained portfolio sections for future use
 
-Screenshots are currently placeholder blocks — swap them by replacing `.work-placeholder` divs with `<img>` tags once real captures are added.
+The flyer demo renders locally. Its event details stay in the page and are separate from the contact form.

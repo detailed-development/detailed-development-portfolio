@@ -14,7 +14,7 @@ function ScrollManager() {
     if (hash) {
       const el = document.querySelector(hash)
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
+        el.scrollIntoView()
         return
       }
     }

@@ -22,6 +22,7 @@ export default function ContactPopup({ ref }) {
   }, [hash, dialogRef])
 
   function closeContact() {
+    if (status === 'sent') setStatus('idle')
     if (hash === '#contact') navigate(pathname, { replace: true })
   }
 

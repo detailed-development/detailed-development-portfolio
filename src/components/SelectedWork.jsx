@@ -1,205 +1,142 @@
 import { useRef, useState } from 'react'
 import Modal from './Modal'
+import FlyerDemo from './home/FlyerDemo'
+import HomeIcon from './home/HomeIcon'
+import LoopingClip from './home/LoopingClip'
+import './home/SelectedWork.css'
 
-const projects = [
+const circuitMedia = [
   {
-    title: 'Circuit AZ',
-    type: 'WordPress & Elementor',
-    featured: true,
-    description:
-      'Built a website for an Arizona electronic music brand. Fans can browse upcoming and past events, find ticket links, and explore music and media in one place.',
+    src: '/projects/circuit-events.webp',
+    width: 1060,
+    height: 670,
+    alt: 'Past events on the Circuit AZ site, with three event flyers in a grid',
     href: 'https://circuitaz.com/',
-    action: 'Visit the Circuit AZ website',
-    preview: {
-      src: '/projects/circuit-events.webp',
-      alt: 'Past events on the Circuit AZ site, with three event flyers in a grid',
-      caption: 'Circuit AZ event archive',
-    },
+    link: 'circuitaz.com',
   },
   {
-    title: '3D Spin Studio',
-    type: 'Creative production tool',
-    description:
-      'Turns flat logo artwork into animated 3D renders with selectable finishes and transparent video exports. A render from the studio inspired the interactive DD logo on this site.',
-    preview: {
-      src: '/projects/dd-spin.mp4',
-      poster: '/projects/dd-spin.webp',
-      caption: 'Watch the 5-second DD logo render',
-    },
+    src: '/projects/circuit-juheun-full.mp4',
+    poster: '/projects/circuit-juheun.webp',
+    width: 464,
+    height: 744,
+    alt: 'the animated flyer for Circuit presents Juheun',
+    startAt: 5,
+    href: 'https://circuitaz.com/event/260829_circuit-presents-juheun/',
+    link: 'Juheun flyer',
   },
   {
-    title: 'LaunchAgent Viewer',
-    type: 'macOS operations dashboard',
-    description:
-      'Brings scheduled jobs, resource usage, and recent logs into one dashboard so it’s easier to spot a failed job and see what happened.',
-    preview: {
-      src: '/projects/launchagent-viewer.webp',
-      alt: 'LaunchAgent Viewer showing system gauges and the status of three background services',
-      caption: 'Dashboard shown with sample data',
-    },
-  },
-  {
-    title: 'Video Flyer Generator',
-    type: 'Marketing automation',
-    description:
-      'Built and refined a generator that turns event details and a music track into beat-synced motion flyers. Circuit used it for the Juheun and SHADED parties at The Drop PHX.',
-    flyers: [
-      {
-        name: 'Juheun',
-        src: '/projects/circuit-juheun-full.mp4',
-        poster: '/projects/circuit-juheun.webp',
-        caption: 'Circuit presents Juheun · Full animation',
-        href: 'https://circuitaz.com/event/260829_circuit-presents-juheun/',
-      },
-      {
-        name: 'SHADED',
-        src: '/projects/circuit-shaded-full.mp4',
-        poster: '/projects/circuit-shaded.webp',
-        caption: 'Circuit presents SHADED · Full animation',
-        href: 'https://circuitaz.com/event/260926_circuit-presents-shaded/',
-      },
-    ],
-  },
-  {
-    title: 'iOS Development',
-    type: 'SwiftUI & native iOS',
-    description:
-      'Designed and built a native iPhone app for discovering music and events, organizing favorites, and playing tracks and mixes.',
-    preview: {
-      src: '/projects/ios-music-app.webp',
-      alt: 'Two iPhone screens showing a home feed with sample events and tracks, and a Now Playing screen with waveform controls',
-      caption: 'Home and Now Playing screens',
-    },
+    src: '/projects/circuit-shaded-full.mp4',
+    poster: '/projects/circuit-shaded.webp',
+    width: 464,
+    height: 744,
+    alt: 'the animated flyer for Circuit presents SHADED',
+    startAt: 5,
+    href: 'https://circuitaz.com/event/260926_circuit-presents-shaded/',
+    link: 'SHADED flyer',
   },
 ]
 
-function pauseOnDetach(video) {
-  return () => video.pause()
+const projects = [
+  {
+    title: '3D Spin Studio',
+    description:
+      'Turns flat artwork into a rotating 3D logo with a transparent background. One of its renders inspired the logo at the top of this page.',
+    src: '/projects/dd-spin.mp4',
+    poster: '/projects/dd-spin.webp',
+    width: 560,
+    height: 560,
+    alt: 'the DD logo rendered in 3D Spin Studio',
+  },
+  {
+    title: 'LaunchAgent Viewer',
+    description:
+      'A Mac dashboard that puts schedules, resource usage, and logs together, so you can see which background task failed and why. Shown with sample data.',
+    src: '/projects/launchagent-viewer.webp',
+    width: 1120,
+    height: 835,
+    alt: 'LaunchAgent Viewer showing system gauges and the status of three background services',
+  },
+  {
+    title: 'iPhone music app',
+    description:
+      'A native SwiftUI app where listeners find a show, save favorites, and play a mix without leaving the app. Shown with sample data.',
+    src: '/projects/ios-music-app.webp',
+    width: 1112,
+    height: 695,
+    alt: 'Two iPhone screens showing a home feed with sample events and tracks, and a Now Playing screen with waveform controls',
+  },
+]
+
+const exampleFlyer = {
+  eventName: 'Afterglow',
+  date: 'Sat, Aug 29',
+  venue: 'The Drop PHX',
+  accent: '#bafe7b',
 }
 
-function ProjectPreview({ title, preview }) {
+function ProjectMedia({ src, poster, width, height, alt, startAt }) {
+  if (poster) return <LoopingClip src={src} poster={poster} width={width} height={height} label={alt} startAt={startAt} />
   return (
-    <figure className="project-preview">
-      {preview.poster ? (
-        <div className="project-preview-media">
-          <video
-            ref={pauseOnDetach}
-            controls
-            playsInline
-            preload="none"
-            poster={preview.poster}
-            aria-label={preview.caption}
-          >
-            <source src={preview.src} type="video/mp4" />
-            <a href={preview.src}>Open video preview</a>
-          </video>
-        </div>
-      ) : (
-        <a
-          className="project-preview-media"
-          href={preview.src}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open full-size ${title} screenshot in a new tab`}
-        >
-          <img src={preview.src} alt={preview.alt} loading="lazy" decoding="async" />
-          <span className="project-preview-expand" aria-hidden="true">↗</span>
-        </a>
-      )}
-      <figcaption>{preview.caption}</figcaption>
-    </figure>
-  )
-}
-
-function FlyerPreviews({ title, flyers }) {
-  const [selectedFlyer, setSelectedFlyer] = useState(0)
-  const flyer = flyers[selectedFlyer]
-
-  return (
-    <div className="flyer-previews">
-      <ProjectPreview key={flyer.src} title={title} preview={flyer} />
-      <div className="flyer-preview-actions">
-        <div className="flyer-preview-options" role="group" aria-label="Choose a Circuit flyer">
-          {flyers.map(({ name }, index) => (
-            <button
-              key={name}
-              type="button"
-              className="btn btn-ghost"
-              aria-pressed={selectedFlyer === index}
-              onClick={() => setSelectedFlyer(index)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-        <a href={flyer.href} className="project-link">
-          View {flyer.name} event <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
+    <a className="work-image" href={src} target="_blank" rel="noopener noreferrer">
+      <img src={src} alt={`${alt}. Opens full size in a new tab.`} width={width} height={height} loading="lazy" decoding="async" />
+    </a>
   )
 }
 
 export default function SelectedWork() {
-  const dialogRef = useRef(null)
-  const [isOpen, setIsOpen] = useState(false)
+  const flyerDialog = useRef(null)
+  const [flyer, setFlyer] = useState(exampleFlyer)
 
   return (
-    <section className="selected-work container" id="work" aria-labelledby="selected-work-title">
-      <div className="selected-work-summary">
-        <div>
-          <h2 id="selected-work-title">Selected work</h2>
-          <p>WordPress, native iOS, motion graphics, and automation tools.</p>
+    <section className="selected-work container" id="work" aria-labelledby="selected-work-title" tabIndex={-1}>
+      <h2 className="home-heading" id="selected-work-title">Selected work</h2>
+
+      <article className="work-lead" aria-labelledby="work-lead-title">
+        <div className="work-reel">
+          {circuitMedia.map((media) => (
+            <figure key={media.src} style={{ '--ratio': media.width / media.height }}>
+              <ProjectMedia {...media} />
+              <figcaption>
+                <a href={media.href} target="_blank" rel="noopener noreferrer">
+                  {media.link} <HomeIcon name="external" />
+                </a>
+              </figcaption>
+            </figure>
+          ))}
         </div>
-        <button
-          type="button"
-          className="btn btn-ghost"
-          aria-haspopup="dialog"
-          aria-controls="selected-work-dialog"
-          onClick={() => {
-            dialogRef.current.showModal()
-            setIsOpen(true)
-          }}
-        >
-          View projects <span aria-hidden="true">↗</span>
-        </button>
-      </div>
-      <Modal
-        ref={dialogRef}
-        id="selected-work-dialog"
-        className="selected-work-dialog"
-        aria-labelledby="selected-work-dialog-title"
-        closeLabel="Close selected work"
-        onClose={() => {
-          if (!dialogRef.current?.open) setIsOpen(false)
-        }}
-      >
-        <h2 id="selected-work-dialog-title">Selected work</h2>
-        {isOpen && (
-          <div className="selected-work-grid" role="region" aria-label="Project examples" tabIndex={0}>
-            {projects.map(({ title, type, description, href, action, preview, flyers, featured }) => (
-              <article className={featured ? 'project-card project-card-featured' : 'project-card'} key={title}>
-                {flyers ? (
-                  <FlyerPreviews title={title} flyers={flyers} />
-                ) : (
-                  <ProjectPreview title={title} preview={preview} />
-                )}
-                <div className="project-card-content">
-                  <div>
-                    <span className="work-industry">{type}</span>
-                    <h3>{title}</h3>
-                  </div>
-                  <p>{description}</p>
-                  {href && (
-                    <a className="project-link" href={href}>
-                      {action} <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
+        <div className="work-lead-copy">
+          <h3 id="work-lead-title">Circuit AZ</h3>
+          <div>
+            <p>
+              We built the WordPress site where fans find shows and tickets. Then we built the
+              tool that turns event details and a music track into a beat-synced flyer for each show.
+            </p>
+            <button type="button" className="home-quiet-action" aria-haspopup="dialog" onClick={() => flyerDialog.current.showModal()}>
+              Make a sample flyer <HomeIcon name="arrow" />
+            </button>
           </div>
-        )}
+        </div>
+      </article>
+
+      <div className="work-row">
+        {projects.map((project) => (
+          <article key={project.title} style={{ '--ratio': project.width / project.height }}>
+            <ProjectMedia {...project} />
+            <div>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <Modal
+        ref={flyerDialog}
+        className="flyer-dialog"
+        aria-labelledby="flyer-title"
+        closeLabel="Close flyer maker"
+      >
+        <FlyerDemo details={flyer} example={exampleFlyer} onChange={setFlyer} />
       </Modal>
     </section>
   )
