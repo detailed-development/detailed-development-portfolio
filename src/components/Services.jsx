@@ -1,55 +1,66 @@
+import HomeIcon from './home/HomeIcon'
+import './home/Services.css'
+
 const services = [
   {
     title: 'WordPress Rescue',
-    featured: true,
     description:
-      'Troubleshoot broken layouts, plugin conflicts, failed updates, and checkout issues. Get help building or updating WordPress sites, Elementor pages, and WooCommerce stores.',
+      'We fix broken layouts, plugin conflicts, failed updates, and checkout issues. We also build and update WordPress sites, Elementor pages, and WooCommerce stores.',
   },
   {
     title: 'Email & DNS Rescue',
-    featured: true,
     description:
-      'Set up Google Workspace, fix DNS and mail routing issues, and improve deliverability with SPF, DKIM, and DMARC.',
-  },
-  {
-    title: 'Plugins, Integrations & Performance',
-    description:
-      'Build custom WordPress plugins, connect your site to the tools you use, and speed up slow pages and stores.',
-  },
-  {
-    title: 'Analytics & Conversion Tracking',
-    description:
-      'Set up analytics, conversion tracking, and marketing integrations to see which campaigns drive leads, sales, and donations.',
+      'We set up Google Workspace, fix DNS and mail routing, and get your messages delivered with SPF, DKIM, and DMARC.',
   },
   {
     title: 'AI Automation & Business Tools',
     description:
-      'Use AI to automate repetitive tasks and get custom tools for workflows like intake, reporting, and document processing.',
+      'We automate repetitive tasks and build custom tools for intake, reporting, and document processing.',
+  },
+  {
+    title: 'Plugins, Integrations & Performance',
+    description:
+      'We build custom WordPress plugins, connect your site to the tools you use, and speed up slow pages and stores.',
+  },
+  {
+    title: 'Analytics & Conversion Tracking',
+    description:
+      'We set up analytics and marketing integrations so you can see which campaigns drive leads, sales, and donations.',
   },
   {
     title: 'Maintenance & Agency Support',
     description:
-      'Get ongoing help with site updates and fixes, or bring in white-label development and troubleshooting when your agency needs extra capacity.',
+      'We handle ongoing updates and fixes, and take on white-label development when your agency needs extra capacity.',
   },
 ]
 
-export default function Services() {
+// The lit edge of each row follows the cursor.
+function moveLight(event) {
+  const row = event.target.closest('.service-row')
+  if (!row) return
+  row.style.setProperty('--light-x', `${event.clientX - row.getBoundingClientRect().left}px`)
+}
+
+export default function Services({ onRequestHelp }) {
   return (
-    <section className="services" id="services" aria-labelledby="services-title">
-      <div className="container">
-        <h2 className="section-title" id="services-title">Services</h2>
-        <div className="services-grid">
-          {services.map(({ title, description, featured }) => (
-            <article
-              className={featured ? 'service-card service-card-featured' : 'service-card'}
-              key={title}
+    <section className="services container" id="services" aria-labelledby="services-title" tabIndex={-1}>
+      <h2 className="home-heading" id="services-title">Services</h2>
+      <ul onPointerMove={moveLight}>
+        {services.map(({ title, description }) => (
+          <li className="service-row" key={title}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`Get help with ${title}`}
+              onClick={() => onRequestHelp(title)}
             >
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+              Get help <HomeIcon name="external" />
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

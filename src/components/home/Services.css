@@ -1,0 +1,137 @@
+.services {
+  padding-block: clamp(56px, 8cqw, 120px) clamp(72px, 10cqw, 152px);
+  outline: none;
+}
+
+.service-row {
+  --light-x: 50%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  align-items: baseline;
+  gap: 8px clamp(24px, 4cqw, 64px);
+  padding-block: clamp(24px, 2.7cqw, 38px);
+  border-top: 1px solid var(--home-rule);
+}
+
+.service-row:last-child {
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.service-row::before,
+.service-row::after {
+  position: absolute;
+  inset: -1px 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  content: '';
+}
+
+.service-row::before {
+  background: radial-gradient(ellipse 420px 100% at var(--light-x) 0, #35d98122, transparent 75%);
+}
+
+.service-row::after {
+  height: 1px;
+  background: radial-gradient(ellipse 340px 1px at var(--light-x) 50%, #d5ffe6, #35d981 40%, transparent);
+}
+
+.service-row:is(:hover, :focus-within)::before,
+.service-row:is(:hover, :focus-within)::after {
+  opacity: 1;
+}
+
+.service-row h3 {
+  font-size: clamp(21px, 2.55cqw, 33px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.service-row p {
+  max-width: 54ch;
+  color: var(--home-muted);
+  font-size: clamp(15px, 1.4cqw, 17px);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.service-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--home-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* The whole row opens the contact form. */
+.service-row button::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+}
+
+.service-row button .home-icon {
+  color: var(--accent-light);
+  transition: transform 0.25s ease;
+}
+
+.service-row:hover button,
+.service-row button:focus-visible {
+  color: #fff;
+}
+
+.service-row:hover button .home-icon {
+  transform: translate(2px, -2px);
+}
+
+.service-row button:focus-visible {
+  outline: none;
+}
+
+.service-row button:focus-visible::after {
+  outline: 2px solid var(--accent-light);
+  outline-offset: -2px;
+}
+
+@media (max-width: 820px) {
+  .service-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .service-row p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-row p {
+    grid-row: auto;
+  }
+
+  .service-row button {
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-row:hover button .home-icon {
+    transform: none;
+  }
+}
